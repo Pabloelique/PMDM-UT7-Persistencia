@@ -2,6 +2,9 @@ package com.ies.iax.prgmdm
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
@@ -13,21 +16,14 @@ import androidx.appcompat.app.AppCompatActivity
 /**
  * Lab 1 UT7 - El Registro de Guardias de la Ciudadela.
  * Guardo el nombre, el rango y el estado del soldado con SharedPreferences
- * y los vuelvo a cargar en onResume() para que no se pierdan al cerrar la app.
+ * en el fichero RegistroGuardia.xml y lo vuelvo a cargar en onResume().
  *
  * @autor Pablo Jiménez Jorquera
  * @fecha 18/11/2026
  * @modificado 18/11/2026 - guardo y cargo los datos con SharedPreferences
+ * @modificado 28/11/2026 - lo dejo más parecido al ejercicio resuelto 1 de clase
  */
 class PreferenciasActivity : AppCompatActivity() {
-
-    // Nombre del fichero (Android lo crea como RegistroGuardia.xml) y las claves del enunciado
-    companion object {
-        const val FICHERO = "RegistroGuardia"
-        const val KEY_SOLDADO = "KEY_SOLDADO"   // String
-        const val KEY_RANGO = "KEY_RANGO"       // Int: 0 Recluta, 1 Capitán, 2 Veterano
-        const val KEY_ESTADO = "KEY_ESTADO"     // Boolean: true En Guardia, false En Reposo
-    }
 
     private lateinit var etSoldado: EditText
     private lateinit var spRango: Spinner
@@ -35,88 +31,108 @@ class PreferenciasActivity : AppCompatActivity() {
     private lateinit var btnGuardar: Button
     private lateinit var tvUltimoRegistro: TextView
 
+    // Aquí guardo la posición que está elegida en el Spinner (0 Recluta, 1 Capitán, 2 Veterano)
+    private var rangoSeleccionado = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferencias)
 
-        // Enlazo las vistas del layout
         etSoldado = findViewById(R.id.etSoldado)
         spRango = findViewById(R.id.spRango)
         swEstado = findViewById(R.id.swEstado)
-        btnGuardar = findViewById(R.id.btnGuardar)
+        btnGuardar = findViewById(R.id.btnGuardarPref)
         tvUltimoRegistro = findViewById(R.id.tvUltimoRegistro)
 
-        // Cuando cambio el Switch cambio también su texto
-        swEstado.setOnCheckedChangeListener { _, activado ->
-            swEstado.text = if (activado) "En Guardia" else "En Reposo"
+        // Relleno el Spinner con un ArrayAdapter usando los rangos que tengo en strings.xml
+        val rangos = resources.getStringArray(R.array.rangos)
+        val adaptador = ArrayAdapter(this, android.R.layout.simple_list_item_1, rangos)
+        spRango.adapter = adaptador
+
+        // Cada vez que elijo un rango me guardo su posición
+        spRango.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                rangoSeleccionado = position
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
+        // Cuando cambio el Switch le cambio también el texto
+        swEstado.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                swEstado.text = "En Guardia"
+            } else {
+                swEstado.text = "En Reposo"
+            }
+        }
+
+        // Al pulsar el botón guardo los datos si el nombre no está vacío
         btnGuardar.setOnClickListener {
             val nombre = etSoldado.text.toString().trim()
 
-            // El nombre no puede ir vacío
-            if (nombre.isEmpty()) {
-                etSoldado.error = "El nombre del efectivo no puede estar vacío"
-            } else {
-                // La posición del Spinner ya es el número del rango (0, 1 o 2)
-                guardarRegistro(nombre, spRango.selectedItemPosition, swEstado.isChecked)
-
-                // Una vez hecho el apply() limpio el EditText y le quito el foco
+            if (nombre.isNotEmpty()) {
+                guardarPreferencias(nombre, rangoSeleccionado, swEstado.isChecked)
+                // Después del apply() ya puedo limpiar el EditText
                 etSoldado.text.clear()
-                etSoldado.clearFocus()
-                mostrarResumen(nombre, spRango.selectedItemPosition, swEstado.isChecked)
-                Toast.makeText(this, "Registro guardado en RegistroGuardia.xml", Toast.LENGTH_SHORT).show()
+                actualizarUltimoRegistro()
+                Toast.makeText(this, "Datos guardados en RegistroGuardia.xml", Toast.LENGTH_SHORT).show()
+            } else {
+                etSoldado.error = "El nombre no puede estar vacío"
             }
         }
     }
 
-    // Cargo los datos en onResume() porque se ejecuta siempre que la pantalla vuelve
-    // a primer plano (al abrir la app, después de una llamada, al desbloquear...)
+    // Cargo los datos en onResume() porque se ejecuta cada vez que la pantalla vuelve
+    // a estar visible (al abrir la app, después de una llamada, al desbloquear...)
     override fun onResume() {
         super.onResume()
-        cargarRegistro()
+        cargarPreferencias()
+        actualizarUltimoRegistro()
     }
 
-    private fun guardarRegistro(nombre: String, rango: Int, enGuardia: Boolean) {
-        val prefs = getSharedPreferences(FICHERO, Context.MODE_PRIVATE)
+    private fun guardarPreferencias(nombre: String, rango: Int, enGuardia: Boolean) {
+        val prefs = getSharedPreferences("RegistroGuardia", Context.MODE_PRIVATE)
         val editor = prefs.edit()
-        editor.putString(KEY_SOLDADO, nombre)
-        editor.putInt(KEY_RANGO, rango)
-        editor.putBoolean(KEY_ESTADO, enGuardia)
-        // Uso apply() y no commit() porque apply() escribe en segundo plano
-        // y no bloquea la pantalla. Los tres datos se guardan juntos en el mismo apply()
+        editor.putString("KEY_SOLDADO", nombre)
+        editor.putInt("KEY_RANGO", rango)
+        editor.putBoolean("KEY_ESTADO", enGuardia)
+        // Uso apply() y no commit() porque apply() guarda en segundo plano y no bloquea la pantalla
         editor.apply()
     }
 
-    private fun cargarRegistro() {
-        val prefs = getSharedPreferences(FICHERO, Context.MODE_PRIVATE)
+    private fun cargarPreferencias() {
+        val prefs = getSharedPreferences("RegistroGuardia", Context.MODE_PRIVATE)
 
-        // Si todavía no hay nada guardado uso los valores por defecto:
-        // nombre vacío, Recluta (0) y En Reposo (false)
-        val nombre = prefs.getString(KEY_SOLDADO, "") ?: ""
-        var rango = prefs.getInt(KEY_RANGO, 0)
-        val enGuardia = prefs.getBoolean(KEY_ESTADO, false)
+        // Si no hay nada guardado uso los valores por defecto: vacío, Recluta y En Reposo
+        val nombre = prefs.getString("KEY_SOLDADO", "")
+        val rango = prefs.getInt("KEY_RANGO", 0)
+        val enGuardia = prefs.getBoolean("KEY_ESTADO", false)
 
-        // Por si el rango guardado no está entre 0 y 2, lo dejo en Recluta para que no pete el Spinner
-        if (rango !in 0..2) {
-            rango = 0
-        }
-
-        // Relleno el formulario con lo que había guardado
+        // Pongo en el formulario lo que había guardado
         etSoldado.setText(nombre)
         spRango.setSelection(rango)
         swEstado.isChecked = enGuardia
-        mostrarResumen(nombre, rango, enGuardia)
     }
 
-    // Enseño abajo lo último que se ha guardado
-    private fun mostrarResumen(nombre: String, rango: Int, enGuardia: Boolean) {
-        if (nombre.isEmpty()) {
-            tvUltimoRegistro.text = "Último registro: ninguno"
+    private fun actualizarUltimoRegistro() {
+        val prefs = getSharedPreferences("RegistroGuardia", Context.MODE_PRIVATE)
+        val nombre = prefs.getString("KEY_SOLDADO", "Ninguno")
+        val rango = prefs.getInt("KEY_RANGO", 0)
+        val enGuardia = prefs.getBoolean("KEY_ESTADO", false)
+
+        // Saco el nombre del rango del propio Spinner
+        val nombreRango = spRango.getItemAtPosition(rango).toString()
+        var estado = "En Reposo"
+        if (enGuardia) {
+            estado = "En Guardia"
+        }
+
+        // Si todavía no se ha guardado nada solo pongo Ninguno
+        if (nombre == "Ninguno") {
+            tvUltimoRegistro.text = "Último soldado guardado: Ninguno"
         } else {
-            val nombreRango = resources.getStringArray(R.array.rangos)[rango]
-            val estado = if (enGuardia) "En Guardia" else "En Reposo"
-            tvUltimoRegistro.text = "Último registro: $nombre - $nombreRango - $estado"
+            tvUltimoRegistro.text = "Último soldado guardado: $nombre - $nombreRango - $estado"
         }
     }
 }

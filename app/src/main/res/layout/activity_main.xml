@@ -3,6 +3,7 @@
     Menú principal de la UT7 (parto del menú que nos dio el profe)
     @autor Pablo Jiménez Jorquera
     @fecha 18/11/2026
+    @modificado 28/11/2026 - quito los emojis de los textos
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -56,7 +57,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📂 LAB 1 • PREFERENCIAS COMPARTIDAS"
+            android:text="LAB 1 - PREFERENCIAS COMPARTIDAS"
             android:textColor="#9E9E9E"
             android:textSize="11sp"
             android:textStyle="bold"
@@ -81,7 +82,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Pablo Jiménez Jorquera • 2º DAM"
+        android:text="Pablo Jiménez Jorquera - 2º DAM"
         android:textColor="#3A3A42"
         android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"

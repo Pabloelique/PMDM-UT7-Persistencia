@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Lab 1 - Pantalla del Registro de Guardias
+    Parto del layout activity_preferencias.xml del ejercicio resuelto 1 y le pongo
+    el Spinner del rango y el Switch del estado que pide el laboratorio
     @autor Pablo Jiménez Jorquera
     @fecha 18/11/2026
+    @modificado 28/11/2026 - quito los emojis y lo dejo más parecido al de clase
 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -16,7 +19,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="📜 REGISTRO DE GUARDIAS DE LA CIUDADELA"
+        android:text="REGISTRO DE GUARDIAS DE LA CIUDADELA"
         android:textColor="#A29BFE"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -34,7 +37,7 @@
         android:inputType="textPersonName"
         android:layout_marginBottom="16dp" />
 
-    <!-- Rango (KEY_RANGO). Los rangos los saco del array de strings.xml -->
+    <!-- Rango (KEY_RANGO). Los rangos están en el string-array de strings.xml -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -46,8 +49,6 @@
         android:id="@+id/spRango"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:entries="@array/rangos"
-        android:backgroundTint="#6C5CE7"
         android:layout_marginBottom="16dp" />
 
     <!-- Estado del turno (KEY_ESTADO): activado = En Guardia, desactivado = En Reposo -->
@@ -60,19 +61,19 @@
         android:layout_marginBottom="32dp" />
 
     <Button
-        android:id="@+id/btnGuardar"
+        android:id="@+id/btnGuardarPref"
         android:layout_width="240dp"
         android:layout_height="54dp"
-        android:text="Guardar registro"
+        android:text="Registrar en Preferencias"
         android:backgroundTint="#6C5CE7"
         android:layout_marginBottom="32dp" />
 
-    <!-- Aquí enseño lo que hay guardado en RegistroGuardia.xml -->
+    <!-- Aquí enseño lo último que hay guardado en RegistroGuardia.xml -->
     <TextView
         android:id="@+id/tvUltimoRegistro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Último registro: ninguno"
+        android:text="Último soldado guardado: Ninguno"
         android:textColor="#9E9E9E"
         android:textSize="14sp" />
 
