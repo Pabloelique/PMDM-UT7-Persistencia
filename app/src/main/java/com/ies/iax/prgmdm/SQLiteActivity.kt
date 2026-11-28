@@ -11,10 +11,12 @@ import androidx.appcompat.app.AppCompatActivity
 
 /**
  * Lab 3 UT7 - El Censo de la Guardia Real.
- * Pantalla para reclutar (insertar) batallones en la base de datos SQLite ejercito.db
+ * Pantalla para reclutar (insertar), licenciar (borrar) y pasar revista (consultar)
+ * a los batallones guardados en la base de datos SQLite ejercito.db
  *
  * @autor Pablo Jiménez Jorquera
  * @fecha 28/11/2026
+ * @modificado 28/11/2026 - añado licenciar (borrar) y pasar revista (consultar)
  */
 class SQLiteActivity : AppCompatActivity() {
 
@@ -67,12 +69,67 @@ class SQLiteActivity : AppCompatActivity() {
                     etNombre.text.clear()
                     etRegion.text.clear()
                     etSoldados.text.clear()
+                    // Pulso yo el botón de consultar para que se actualice la lista
+                    btnConsultar.performClick()
                 } else {
                     Toast.makeText(this, "Error al guardar el batallón", Toast.LENGTH_SHORT).show()
                 }
             } else {
                 Toast.makeText(this, "Rellena el nombre, la región y los soldados", Toast.LENGTH_SHORT).show()
             }
+        }
+
+        // 2. LICENCIAR: borro el batallón que tenga el nombre escrito
+        btnEliminar.setOnClickListener {
+            val nombre = etNombre.text.toString().trim()
+
+            if (nombre.isNotEmpty()) {
+                val db = helper.writableDatabase
+                // delete() devuelve cuántas filas ha borrado. El ? se cambia por el nombre
+                val cantidad = db.delete("batallones", "nombre=?", arrayOf(nombre))
+                db.close()
+
+                etNombre.text.clear()
+                etRegion.text.clear()
+                etSoldados.text.clear()
+
+                if (cantidad > 0) {
+                    Toast.makeText(this, "Batallón licenciado del ejército", Toast.LENGTH_SHORT).show()
+                    btnConsultar.performClick()
+                } else {
+                    Toast.makeText(this, "No existe ningún batallón con ese nombre", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                etNombre.error = "Escribe el batallón que quieres licenciar"
+            }
+        }
+
+        // 3. PASAR REVISTA: leo todos los batallones y los enseño en la consola
+        btnConsultar.setOnClickListener {
+            // Para leer me basta con abrirla en modo lectura
+            val db = helper.readableDatabase
+            val cursor = db.rawQuery("SELECT nombre, region, soldados FROM batallones ORDER BY soldados DESC", null)
+
+            val sb = StringBuilder()
+            sb.append("REPORTE DE FUERZAS OPERATIVAS:\n")
+            sb.append("==============================\n\n")
+
+            // Recorro el cursor fila a fila. Las columnas van por orden: 0 nombre, 1 region, 2 soldados
+            if (cursor.moveToFirst()) {
+                do {
+                    val nombre = cursor.getString(0)
+                    val region = cursor.getString(1)
+                    val soldados = cursor.getInt(2)
+                    sb.append("- $nombre ($region): $soldados soldados\n")
+                } while (cursor.moveToNext())
+            } else {
+                sb.append("Las tierras están en calma. No hay batallones registrados.")
+            }
+
+            tvConsola.text = sb.toString()
+            // Cierro el cursor y la base de datos para no dejar nada abierto
+            cursor.close()
+            db.close()
         }
     }
 }
