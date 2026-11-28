@@ -4,6 +4,7 @@
     @autor Pablo Jiménez Jorquera
     @fecha 18/11/2026
     @modificado 18/11/2026 - añado el botón del Lab 2 (Pergaminos)
+    @modificado 28/11/2026 - separo interno y externo en dos botones y quito los emojis
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -57,12 +58,12 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📂 LAB 1 • PREFERENCIAS COMPARTIDAS"
+            android:text="LAB 1 - PREFERENCIAS COMPARTIDAS"
             android:textColor="#9E9E9E"
             android:textSize="11sp"
             android:textStyle="bold"
             android:letterSpacing="0.05"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="8dp" />
 
         <!-- Botón del Lab 1 (SharedPreferences) -->
         <Button
@@ -73,29 +74,41 @@
             android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:backgroundTint="#6C5CE7"
-            android:layout_marginBottom="32dp"
+            android:layout_marginBottom="20dp"
             app:cornerRadius="10dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📂 LAB 2 • FICHEROS INTERNOS Y EXTERNOS"
+            android:text="LAB 2 - FICHEROS"
             android:textColor="#9E9E9E"
             android:textSize="11sp"
             android:textStyle="bold"
             android:letterSpacing="0.05"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="8dp" />
 
-        <!-- Botón del Lab 2 (Ficheros) -->
+        <!-- Botón del Lab 2, almacenamiento interno -->
         <Button
             android:id="@+id/btnIrFicheros"
             android:layout_width="290dp"
             android:layout_height="56dp"
-            android:text="Los Pergaminos de la Ciudadela"
+            android:text="Los Pergaminos (interno)"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:backgroundTint="#E17055"
-            android:layout_marginBottom="32dp"
+            android:layout_marginBottom="20dp"
+            app:cornerRadius="10dp" />
+
+        <!-- Botón del Lab 2, almacenamiento externo -->
+        <Button
+            android:id="@+id/btnIrExterno"
+            android:layout_width="290dp"
+            android:layout_height="56dp"
+            android:text="Mapa de Fronteras (externo)"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#16A085"
+            android:layout_marginBottom="20dp"
             app:cornerRadius="10dp" />
 
     </LinearLayout>
@@ -104,7 +117,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Pablo Jiménez Jorquera • 2º DAM"
+        android:text="Pablo Jiménez Jorquera - 2º DAM"
         android:textColor="#3A3A42"
         android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"

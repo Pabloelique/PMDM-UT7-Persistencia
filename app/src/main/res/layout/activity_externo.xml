@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lab 2 - Pantalla del Mapa de Fronteras (almacenamiento externo privado)
+    Es el layout activity_externo.xml del ejercicio de la parte 3
+    @autor Pablo Jiménez Jorquera
+    @fecha 28/11/2026
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#0F0F14"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MAPA DE FRONTERAS (MEMORIA EXTERNA)"
+        android:textColor="#55E6C1"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Nombre del mapa -->
+    <EditText
+        android:id="@+id/etNombreMapa"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="ID del Sector (ej: mapa_este.txt)"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#55555A"
+        android:backgroundTint="#55E6C1"
+        android:inputType="text"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Contenido del mapa -->
+    <EditText
+        android:id="@+id/etCoordenadasMapa"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:hint="Anota los movimientos de tropas y coordenadas..."
+        android:textColor="#FFFFFF"
+        android:textColorHint="#55555A"
+        android:backgroundTint="#55E6C1"
+        android:gravity="top|left"
+        android:inputType="textMultiLine"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnEscribirExterno"
+        android:layout_width="260dp"
+        android:layout_height="54dp"
+        android:text="Trazar y Guardar Mapa"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#16A085"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnLeerExterno"
+        android:layout_width="260dp"
+        android:layout_height="54dp"
+        android:text="Consultar Mapa de Campaña"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#34495E" />
+
+</LinearLayout>

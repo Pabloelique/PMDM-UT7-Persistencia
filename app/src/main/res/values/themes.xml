@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema oscuro para que los textos del Spinner y del Switch salgan claros sobre el fondo negro -->
-    <style name="Theme.PMDM" parent="Theme.MaterialComponents">
-        <item name="colorPrimary">@color/gondor_azul</item>
-        <item name="colorPrimaryVariant">@color/gondor_azul_oscuro</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/gondor_plata</item>
-        <item name="colorOnSecondary">@color/black</item>
-    </style>
+    <!-- Uso el tema AppCompat como en los ejercicios de clase, pero en su versión oscura
+         para que el texto del Spinner y del Switch se vea bien sobre el fondo negro -->
+    <style name="Theme.PMDM" parent="Theme.AppCompat.NoActionBar" />
 </resources>

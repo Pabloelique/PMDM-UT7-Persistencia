@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
  * @autor Pablo Jiménez Jorquera
  * @fecha 18/11/2026
  * @modificado 18/11/2026 - añado el botón del Lab 2 (Pergaminos)
+ * @modificado 28/11/2026 - separo el almacenamiento interno y el externo en dos pantallas
  */
 class MainActivity : AppCompatActivity() {
 
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity() {
         // Cojo los botones del menú por su id
         val btnIrPrefs = findViewById<Button>(R.id.btnIrPrefs)
         val btnIrFicheros = findViewById<Button>(R.id.btnIrFicheros)
+        val btnIrExterno = findViewById<Button>(R.id.btnIrExterno)
 
         // Lab 1: abro la pantalla del Registro de Guardias
         btnIrPrefs.setOnClickListener {
@@ -28,9 +30,15 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Lab 2: abro la pantalla de los Pergaminos (ficheros internos y externos)
+        // Lab 2: abro la pantalla de los Pergaminos (almacenamiento interno)
         btnIrFicheros.setOnClickListener {
             val intent = Intent(this, FicherosActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Lab 2: abro la pantalla del Mapa de Fronteras (almacenamiento externo)
+        btnIrExterno.setOnClickListener {
+            val intent = Intent(this, AlmacenamientoExternoActivity::class.java)
             startActivity(intent)
         }
     }

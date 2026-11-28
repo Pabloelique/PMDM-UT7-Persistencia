@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">PMDM UT7</string>
 
-    <!-- Rangos del Spinner del Lab 1. La posición es lo que guardo en KEY_RANGO (0, 1, 2) -->
+    <!-- Rangos del Spinner del Lab 1. La posición es el numero que guardo en KEY_RANGO -->
     <string-array name="rangos">
         <item>Recluta</item>
         <item>Capitán</item>

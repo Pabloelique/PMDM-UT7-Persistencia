@@ -23,9 +23,15 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- Lab 2: Pergaminos de la Ciudadela Blanca (ficheros) -->
+        <!-- Lab 2: Pergaminos de la Ciudadela Blanca (almacenamiento interno) -->
         <activity
             android:name=".FicherosActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Lab 2: Mapa de Fronteras (almacenamiento externo privado) -->
+        <activity
+            android:name=".AlmacenamientoExternoActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
     </application>
