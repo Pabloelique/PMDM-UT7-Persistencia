@@ -8,7 +8,7 @@ Proyecto Android en Kotlin (paquete `com.ies.iax.prgmdm`). Cada laboratorio est�
 |------|-------------|----------------|
 | `lab1` | El Registro de Guardias de la Ciudadela | SharedPreferences |
 | `lab2` | Los Pergaminos de la Ciudadela Blanca | Ficheros internos y externos |
-| `lab3` | El Censo de la Guardia Real | Base de datos SQLite |
+| `lab3` | El Censo del Ejército Real | Base de datos SQLite |
 
 Cada rama tiene lo de la anterior más lo nuevo. Para ver un laboratorio:
 
