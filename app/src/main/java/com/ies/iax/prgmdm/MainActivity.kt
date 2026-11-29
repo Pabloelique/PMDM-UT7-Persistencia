@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
  * @modificado 18/11/2026 - añado el botón del Lab 2 (Pergaminos)
  * @modificado 28/11/2026 - separo el almacenamiento interno y el externo en dos pantallas
  * @modificado 28/11/2026 - añado el botón del Lab 3 (SQLite)
+ * @modificado 29/11/2026 - cambio el nombre del Lab 3 al del enunciado
  */
 class MainActivity : AppCompatActivity() {
 
@@ -44,7 +45,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Lab 3: abro la pantalla del Censo de la Guardia Real (SQLite)
+        // Lab 3: abro la pantalla del Censo del Ejército Real (SQLite)
         btnIrSQLite.setOnClickListener {
             val intent = Intent(this, SQLiteActivity::class.java)
             startActivity(intent)

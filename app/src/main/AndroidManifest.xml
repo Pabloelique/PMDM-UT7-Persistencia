@@ -35,7 +35,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- Lab 3: Censo de la Guardia Real (SQLite) -->
+        <!-- Lab 3: Censo del Ejército Real (SQLite) -->
         <activity
             android:name=".SQLiteActivity"
             android:exported="false"

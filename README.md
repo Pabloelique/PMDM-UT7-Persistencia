@@ -8,7 +8,7 @@ Proyecto Android en Kotlin (paquete `com.ies.iax.prgmdm`). Cada laboratorio est�
 |------|-------------|----------------|
 | `lab1` | El Registro de Guardias de la Ciudadela | SharedPreferences |
 | `lab2` | Los Pergaminos de la Ciudadela Blanca | Ficheros internos y externos |
-| `lab3` | El Censo de la Guardia Real | Base de datos SQLite |
+| `lab3` | El Censo del Ejército Real | Base de datos SQLite |
 
 ## Lab 1 - El Registro de Guardias de la Ciudadela
 
@@ -38,13 +38,14 @@ Device File Explorer:
 - Interno: `data/data/com.ies.iax.prgmdm/files/cronica.txt`
 - Externo: `sdcard/Android/data/com.ies.iax.prgmdm/files/Documents/mapa_oeste.txt`
 
-## Lab 3 - El Censo de la Guardia Real (esta rama)
+## Lab 3 - El Censo del Ejército Real (esta rama)
 
 Sigue desde el Lab 2. En el menú hay un botón nuevo que abre `SQLiteActivity.kt`.
 
-- `AdminSQLiteOpenHelper.kt`: crea la base de datos `ejercito.db` con la tabla `batallones` (nombre, region, soldados).
+- `AdminSQLiteOpenHelper.kt`: crea la base de datos `ejercito.db` con la tabla `batallones` (nombre TEXT PRIMARY KEY, soldados INTEGER NOT NULL).
 - Reclutar: `insertWithOnConflict` con `CONFLICT_REPLACE` (si el batallón ya existe se actualiza).
 - Licenciar: `delete("batallones", "nombre=?", ...)`.
 - Pasar revista: `rawQuery` con `ORDER BY soldados DESC` y recorrido del `Cursor`.
+- La base de datos y el cursor se cierran siempre en un `finally`.
 
-La base de datos se ve en Device File Explorer: `data/data/com.ies.iax.prgmdm/databases/ejercito.db`
+La tabla se puede ver con App Inspection > Database Inspector (ejercito.db > batallones).

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Lab 3 - Pantalla del Censo de la Guardia Real (SQLite)
-    Parto del layout activity_sqlite.xml del ejercicio 4 y le añado el campo de la región
+    Lab 3 - Pantalla del Censo del Ejército Real (SQLite)
+    Es el layout activity_sqlite.xml del ejercicio 4
     @autor Pablo Jiménez Jorquera
     @fecha 28/11/2026
+    @modificado 29/11/2026 - quito el campo de la región
 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -34,18 +35,6 @@
         android:textColorHint="#444449"
         android:backgroundTint="#F1C40F"
         android:inputType="text" />
-
-    <!-- Región donde está el batallón -->
-    <EditText
-        android:id="@+id/etRegion"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:hint="Región asignada (ej: Ithilien)"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#444449"
-        android:backgroundTint="#F1C40F"
-        android:inputType="text"
-        android:layout_marginTop="8dp" />
 
     <!-- Número de soldados. Le pongo maxLength para que no se pueda meter un número enorme -->
     <EditText

@@ -6,6 +6,7 @@
     @modificado 18/11/2026 - añado el botón del Lab 2 (Pergaminos)
     @modificado 28/11/2026 - separo interno y externo en dos botones y quito los emojis
     @modificado 28/11/2026 - añado el botón del Lab 3 (SQLite)
+    @modificado 29/11/2026 - cambio el nombre del Lab 3 al del enunciado
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -127,7 +128,7 @@
             android:id="@+id/btnIrSQLite"
             android:layout_width="290dp"
             android:layout_height="56dp"
-            android:text="El Censo de la Guardia Real"
+            android:text="El Censo del Ejército Real"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:backgroundTint="#B7950B"
